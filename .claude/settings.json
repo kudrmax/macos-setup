@@ -47,6 +47,16 @@
           }
         ],
         "matcher": "Bash|mcp__Claude_Code_iOS_Simulator__.*"
+      },
+      {
+        "matcher": "Bash|EnterWorktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/guard-worktree.py",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "SessionStart": [
