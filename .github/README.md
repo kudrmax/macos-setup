@@ -171,6 +171,16 @@ brew autoupdate start 86400 --upgrade --cleanup --leaves-only --ac-only
 
 Логи: `~/Library/Logs/com.github.domt4.homebrew-autoupdate/com.github.domt4.homebrew-autoupdate.out`
 
+### SSH: быстрый отказ Stash без VPN
+
+`~/.ssh` в репо не хранится, поэтому правило из `~/.config/ssh/stash.conf` нужно подключить вручную — первой строкой в `~/.ssh/config`:
+
+```
+Include ~/.config/ssh/stash.conf
+```
+
+Без него `brew update` при выключенном рабочем VPN зависает на корпоративном tap.
+
 ### Chrome расширения
 
 - [Bitwarden](https://chromewebstore.google.com/detail/bitwarden-password-manage/nngceckbapebfimnlniiiahkandclblb)
@@ -266,6 +276,7 @@ brew install antopolskiy/tap/kanban-md
 │   ├── karabiner/          ← конфиг + правила
 │   ├── iterm2/             ← iTerm2 читает отсюда напрямую (PrefsCustomFolder)
 │   ├── micro/              ← биндинги редактора micro
+│   ├── ssh/                ← правило для Stash, подключается из ~/.ssh/config
 │   ├── mpv/                ← скрипты и конфиги для MPV
 │   └── btt_preset.bttpreset  ← ручной импорт в BetterTouchTool
 ├── bruno/                  ← отдельный приватный репо bruno-collections, в этот не входит
